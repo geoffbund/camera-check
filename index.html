@@ -740,9 +740,7 @@ const K={alpr:['License plate readers','license plate reader','#d32f2f'],enf:['S
 const on={alpr:1,enf:1,traffic:1,other:1};
 let from=null,to=null,routes=[],sel=0,all=[],own=[],stat=[],driving=null,token=0;
 const map=L.map('map',{zoomControl:false}).setView([38.9,-77.03],11);L.control.zoom({position:'bottomright'}).addTo(map);
-let fell=false;
-const tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
-tiles.on('tileerror',()=>{if(fell)return;fell=true;map.removeLayer(tiles);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map)});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const lines=L.layerGroup().addTo(map),dots=L.layerGroup().addTo(map);let me=null;
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
